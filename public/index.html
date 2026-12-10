@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#df0e30">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
-<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/foundation.js" defer></script>
+<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/foundation.js" defer></script><script src="/agenda.js" defer></script>
 </head>
 <body id="beranda">
 <div class="masthead">
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="#beranda"><span class="logo" lang="ja">日</span><span>Jepang Dari Nol<small>Belajar Bahasa Jepang</small></span></a>
-<nav aria-label="Navigasi utama"><a href="#beranda" class="active">Beranda</a><a href="#program">Program</a><a href="#metode">Metode Belajar</a><a href="#keunggulan">Keunggulan</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Navigasi utama"><a href="#beranda" class="active">Beranda</a><a href="#program">Program</a><a href="#metode">Metode Belajar</a><a href="#keunggulan">Keunggulan</a><a href="#agenda">Agenda Tes</a><a href="#faq">FAQ</a></nav>
 <div class="nav-actions"><button class="button secondary compact theme-toggle" type="button" aria-label="Ganti tema">◐</button><a class="button secondary compact account-link" href="/akun">Masuk</a><a class="button primary compact" href="/akun#daftar">Daftar Gratis</a></div>
 </div></header>
 <section class="hero"><div class="wrap hero-grid">
@@ -27,6 +27,39 @@
 </div></section>
 </div>
 <main>
+<section class="wrap exam-agenda" id="agenda">
+  <p class="eyebrow">Agenda Tes Jepang</p>
+  <h2>Jadwal terdekat di Indonesia</h2>
+  <p class="sub">Cek kota dan ketersediaan kursi di situs penyelenggara sebelum reservasi.</p>
+  <div class="exam-grid">
+    <article class="exam-card exam-featured">
+      <h3>JFT-Basic</h3>
+      <p>Tes bahasa Jepang untuk jalur kerja SSW.</p>
+      <div class="exam-clock" id="exam-countdown" hidden>
+        <strong id="exam-event"></strong>
+        <p id="exam-remaining" role="timer" aria-live="off"></p>
+        <small id="exam-date"></small>
+      </div>
+      <ul class="exam-dates">
+        <li>Gelombang Desember–Januari: ujian 1 Desember 2026–15 Januari 2027. Reservasi hingga 12 Januari 2027.</li>
+        <li>Gelombang berikutnya: reservasi mulai 26 Januari 2027 sekitar 08.00 WIB. Ujian 1 Februari–10 Maret 2027.</li>
+      </ul>
+      <a class="button primary compact" href="https://www.prometric-jp.com/en/ssw/test_list/archives/1" target="_blank" rel="noopener noreferrer">Cek jadwal Prometric ↗</a>
+    </article>
+    <article class="exam-card">
+      <h3>Ujian Keterampilan SSW</h3>
+      <p>Pilih bidang kerja yang dituju. Jadwal dan cara reservasi berbeda per bidang.</p>
+      <a class="button secondary compact" href="https://www.ssw.go.jp/en/about/sswv/exam/" target="_blank" rel="noopener noreferrer">Cek jadwal per bidang ↗</a>
+    </article>
+    <article class="exam-card">
+      <h3>JLPT Indonesia</h3>
+      <p>Untuk jalur kerja SSW, persyaratan bahasa umumnya JLPT N4 atau lebih tinggi, atau lulus JFT-Basic. Cek persyaratan bidang tujuan.</p>
+      <p>Jadwal sesi berikutnya di Indonesia belum dikonfirmasi di halaman ini.</p>
+      <a class="button secondary compact" href="https://jlptonline.or.id/" target="_blank" rel="noopener noreferrer">Cek pengumuman JLPT ↗</a>
+    </article>
+  </div>
+  <p class="exam-checked">Sumber jadwal diperiksa 10 Desember 2026.</p>
+</section>
 <section class="wrap programs" id="program">
 <div class="center"><p class="eyebrow">Program Pembelajaran</p><h2>Pilih perjalanan belajarmu.</h2><p class="sub">Kenali jalur belajar bahasa Jepang dari N5 hingga N1.</p></div>
 <div class="levels">
