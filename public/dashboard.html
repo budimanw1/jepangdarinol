@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#df0e30"><meta name="robots" content="noindex">
+<title>Dasbor — Jepang Dari Nol</title>
+<link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/dashboard.js" defer></script>
+</head>
+<body data-dashboard="true">
+<header class="site-header app-header"><div class="wrap nav">
+<a class="brand" href="/"><span class="logo" lang="ja">日</span><span>Jepang Dari Nol<small>Ruang Belajar</small></span></a>
+<div class="nav-actions"><button class="button secondary compact theme-toggle" type="button" aria-label="Ganti tema">◐</button><a href="/" class="button secondary compact">Beranda</a><button id="logout" class="button secondary compact" hidden type="button">Keluar</button></div>
+</div></header>
+<main class="app-main">
+<div class="wrap"><p id="system-status" role="status">Memuat ruang belajar…</p></div>
+<section id="auth" class="wrap auth-layout" hidden>
+<div class="auth-intro"><p class="eyebrow">Ruang Belajar</p><h1>Satu langkah<br><em>setiap hari.</em></h1><p>Belajar bahasa Jepang dari dasar dan lanjutkan dari progres yang tersimpan di akunmu.</p></div>
+<div class="auth-card">
+<div class="actions"><a class="button secondary compact" href="#masuk">Masuk</a><a class="button secondary compact" href="#daftar">Daftar</a></div>
+<h2 id="auth-title">Masuk</h2>
+<form id="auth-form">
+<label id="name-label" hidden>Nama<input name="name" autocomplete="name" minlength="2" maxlength="60"></label>
+<label>Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+<label>Kata sandi<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+<p id="password-hint" class="sub" hidden>Gunakan minimal 12 karakter.</p>
+<button class="button primary" type="submit">Masuk</button>
+<p class="feedback" role="status"></p>
+</form>
+</div>
+</section>
+<div id="dashboard" class="wrap dashboard" hidden>
+<aside class="dashboard-nav" aria-label="Bagian dasbor">
+<a href="#ringkasan">Ringkasan</a><a href="#belajar">Materi belajar</a><a href="#surat">Kotak masuk <span id="unread"></span></a><a href="#paket">Paket</a><a href="#keamanan">Keamanan</a><a href="/#harga">Lihat harga ↗</a>
+</aside>
+<div class="dashboard-body">
+<section id="ringkasan" class="dashboard-hero"><p class="eyebrow">Dasbor Pelajar</p><h1 id="greeting">Selamat datang!</h1><p>Pelajari Hiragana, Katakana, dan ungkapan dasar lewat contoh serta kuis.</p><a class="button primary compact" href="#belajar">Buka materi →</a></section>
+<section id="belajar" class="dashboard-section"><div class="section-meta"><h2>Materi belajar</h2><span class="progress" id="progress" aria-live="polite"></span></div><div class="cards" id="lesson-cards"></div></section>
+<section id="surat" class="dashboard-section"><h2>Kotak masuk</h2><p class="sub">Baca pemberitahuan dan kirim pesan ke tim Jepang Dari Nol dari sini.</p><div id="mail-list"></div>
+<details class="compose"><summary>Tulis pesan ke tim</summary><form id="compose-form">
+<label>Subjek<input name="subject" required minlength="3" maxlength="100"></label>
+<label>Pesan<textarea name="body" rows="4" required minlength="5" maxlength="2000"></textarea></label>
+<button type="submit" class="button primary compact">Kirim pesan</button><p class="feedback" role="status"></p>
+</form></details></section>
+<section id="paket" class="dashboard-section"><h2>Paket belajar</h2><p class="sub">Paket aktif <strong>Gratis</strong>. Catat minat untuk paket berbayar tanpa tagihan.</p><form id="interest-form" class="interest-form"><label>Pilihan paket<select name="plan" required><option value="">Pilih paket</option><option value="plus">Plus · Rp17.900/bulan</option><option value="pro">Pro · Rp27.900/bulan</option><option value="premium">Premium · Rp47.900/bulan</option><option value="intensif">Intensif · Rp199.000/bulan</option></select></label><button type="submit" class="button primary compact">Catat minat</button><p class="feedback" role="status"></p></form></section>
+<section id="keamanan" class="dashboard-section"><h2>Keamanan akun</h2><p class="sub">Mengubah kata sandi akan mengeluarkan akun ini dari semua perangkat.</p><form id="password-form" class="interest-form"><label>Kata sandi saat ini<input name="current" type="password" required maxlength="128" autocomplete="current-password"></label><label>Kata sandi baru<input name="new" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button type="submit" class="button primary compact">Ubah kata sandi</button><p class="feedback" role="status"></p></form></section>
+</div></div>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title"><form method="dialog" class="close-form"><button class="close" aria-label="Tutup">×</button></form><div id="dialog-content"></div></dialog>
+</body>
+</html>

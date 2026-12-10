@@ -1,0 +1,136 @@
+const statusMessage = document.querySelector('#system-status');
+const auth = document.querySelector('#auth');
+const workspace = document.querySelector('#dashboard');
+const authForm = document.querySelector('#auth-form');
+const logout = document.querySelector('#logout');
+const mailList = document.querySelector('#mail-list');
+const interest = document.querySelector('#interest-form');
+
+function updateAuthForm() {
+  const register = location.hash === '#daftar';
+  const label = register ? 'Daftar gratis' : 'Masuk';
+  document.querySelector('#auth-title').textContent = label;
+  document.querySelector('#name-label').hidden = !register;
+  document.querySelector('#password-hint').hidden = !register;
+  authForm.elements.name.required = register;
+  authForm.elements.password.minLength = register ? 12 : 0;
+  authForm.elements.password.autocomplete = register ? 'new-password' : 'current-password';
+  authForm.querySelector('button').textContent = label;
+}
+
+function renderMail(mail) {
+  const unread = mail.filter(message => message.direction === 'in' && !message.read_at).length;
+  document.querySelector('#unread').textContent = unread ? '(' + unread + ')' : '';
+  mailList.replaceChildren();
+  if (!mail.length) mailList.textContent = 'Belum ada pesan.';
+  for (const message of mail) {
+    const item = document.createElement('details');
+    const heading = document.createElement('summary');
+    const body = document.createElement('p');
+    const date = document.createElement('p');
+    const type = message.direction === 'out' ? 'Terkirim' : message.read_at ? 'Masuk' : 'Baru';
+    heading.textContent = type + ' · ' + message.subject;
+    body.textContent = message.body;
+    body.className = 'mail-body';
+    date.textContent = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      .format(new Date(message.created_at));
+    item.append(heading, date, body);
+    mailList.append(item);
+    item.addEventListener('toggle', async () => {
+      if (!item.open || message.direction !== 'in' || message.read_at) return;
+      try {
+        await request('/api/mail/read', { id: message.id });
+        message.read_at = new Date().toISOString();
+        heading.textContent = 'Masuk · ' + message.subject;
+        const remaining = mail.filter(entry => entry.direction === 'in' && !entry.read_at).length;
+        document.querySelector('#unread').textContent = remaining ? '(' + remaining + ')' : '';
+      } catch (error) {
+        statusMessage.textContent = error.message;
+      }
+    });
+  }
+}
+
+async function refreshMail() {
+  const { mail } = await request('/api/dashboard');
+  renderMail(mail);
+}
+
+async function openWorkspace() {
+  const { user } = await request('/api/session');
+  if (!user) {
+    updateAuthForm();
+    auth.hidden = false;
+    statusMessage.textContent = '';
+    return;
+  }
+  const { progress, mail } = await request('/api/dashboard');
+  window.accountProgress = progress;
+  document.querySelector('#greeting').textContent = 'Halo, ' + user.name + '!';
+  auth.hidden = true;
+  workspace.hidden = false;
+  logout.hidden = false;
+  statusMessage.textContent = '';
+  renderMail(mail);
+  setupLessons();
+  const selection = new URLSearchParams(location.search).get('paket');
+  if (Array.from(interest.elements.plan.options).some(option => option.value === selection)) {
+    interest.elements.plan.value = selection;
+    document.querySelector('#paket').scrollIntoView();
+  }
+}
+
+function submitForm(form, action) {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button[type=submit]');
+    const feedback = form.querySelector('.feedback');
+    button.disabled = true;
+    feedback.textContent = '';
+    try {
+      feedback.textContent = await action(Object.fromEntries(new FormData(form)));
+    } catch (error) {
+      feedback.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+submitForm(authForm, async data => {
+  await request(location.hash === '#daftar' ? '/api/register' : '/api/login', data);
+  const selection = new URLSearchParams(location.search).get('paket');
+  location.replace(selection ? '/dashboard?paket=' + encodeURIComponent(selection) + '#paket' : '/dashboard');
+  return 'Akun siap.';
+});
+const compose = document.querySelector('#compose-form');
+submitForm(compose, async data => {
+  await request('/api/mail/send', data);
+  compose.reset();
+  await refreshMail();
+  return 'Pesan terkirim ke tim.';
+});
+submitForm(interest, async data => {
+  await request('/api/interest', data);
+  await refreshMail();
+  return 'Minat paket berhasil dicatat.';
+});
+submitForm(document.querySelector('#password-form'), async data => {
+  await request('/api/password', data);
+  location.replace('/akun');
+  return 'Kata sandi diperbarui. Silakan masuk kembali.';
+});
+logout.addEventListener('click', async () => {
+  logout.disabled = true;
+  try {
+    await request('/api/logout', {});
+    location.replace('/akun');
+  } catch (error) {
+    statusMessage.textContent = error.message;
+    logout.disabled = false;
+  }
+});
+addEventListener('hashchange', updateAuthForm);
+openWorkspace().catch(error => {
+  statusMessage.textContent = error.message + ' Materi publik dapat dibuka dari Beranda.';
+});

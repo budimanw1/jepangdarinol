@@ -1,0 +1,102 @@
+[
+  {
+    "id": "hiragana",
+    "icon": "あ",
+    "title": "Hiragana",
+    "description": "Kenali lima huruf vokal pertama dalam bahasa Jepang.",
+    "explanation": "Hiragana digunakan antara lain untuk menulis partikel dan akhiran kata. Mulai dengan lima vokal ini, lalu coba baca dari kiri ke kanan.",
+    "examples": [
+      [
+        "あ",
+        "a"
+      ],
+      [
+        "い",
+        "i"
+      ],
+      [
+        "う",
+        "u"
+      ],
+      [
+        "え",
+        "e"
+      ],
+      [
+        "お",
+        "o"
+      ]
+    ],
+    "question": "Huruf mana yang dibaca “u”?",
+    "options": [
+      "い",
+      "う",
+      "え"
+    ],
+    "answer": "う"
+  },
+  {
+    "id": "katakana",
+    "icon": "ア",
+    "title": "Katakana",
+    "description": "Latih lima huruf vokal untuk membaca kata serapan.",
+    "explanation": "Katakana sering digunakan untuk kata serapan dan nama asing. Lima vokalnya punya bunyi yang sama dengan hiragana, tetapi bentuknya berbeda.",
+    "examples": [
+      [
+        "ア",
+        "a"
+      ],
+      [
+        "イ",
+        "i"
+      ],
+      [
+        "ウ",
+        "u"
+      ],
+      [
+        "エ",
+        "e"
+      ],
+      [
+        "オ",
+        "o"
+      ]
+    ],
+    "question": "Huruf mana yang dibaca “o”?",
+    "options": [
+      "ア",
+      "エ",
+      "オ"
+    ],
+    "answer": "オ"
+  },
+  {
+    "id": "ungkapan",
+    "icon": "話",
+    "title": "Ungkapan sehari-hari",
+    "description": "Pelajari cara menyapa dan mengucapkan terima kasih.",
+    "explanation": "Gunakan ohayō gozaimasu sebagai sapaan sopan di pagi hari dan konnichiwa pada siang hari. Arigatō gozaimasu adalah cara sopan untuk berterima kasih.",
+    "examples": [
+      [
+        "おはようございます",
+        "Selamat pagi"
+      ],
+      [
+        "こんにちは",
+        "Selamat siang"
+      ],
+      [
+        "ありがとうございます",
+        "Terima kasih"
+      ]
+    ],
+    "question": "Apa arti ありがとうございます?",
+    "options": [
+      "Selamat pagi",
+      "Selamat siang",
+      "Terima kasih"
+    ],
+    "answer": "Terima kasih"
+  }
+]
