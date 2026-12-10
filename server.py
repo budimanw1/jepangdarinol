@@ -31,7 +31,7 @@ LESSONS = {lesson["id"]: lesson for lesson in json.loads((ROOT / "curriculum.jso
 PLANS = {"plus": "Plus", "pro": "Pro", "premium": "Premium", "intensif": "Intensif"}
 DUMMY_SALT = bytes(16)
 PASSWORD_SLOTS = BoundedSemaphore(3)
-STATIC = {"/": "index.html", "/dashboard": "dashboard.html", "/akun": "dashboard.html"}
+STATIC = {"/": "index.html", "/dashboard": "dashboard.html", "/akun": "dashboard.html", "/auth/login": "dashboard.html"}
 STATIC.update({
     "/" + file.name: file.name for file in PUBLIC.iterdir()
     if file.is_file() and file.suffix in {".css", ".js", ".webmanifest", ".webp", ".png"}

@@ -1,4 +1,4 @@
-const cacheName = 'jdn-public-v4';
+const cacheName = 'jdn-public-v5';
 const publicPaths = new Set([
   '/', '/api/lessons', '/style.css', '/app.js', '/common.js', '/foundation.js', '/agenda.js',
   '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',

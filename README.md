@@ -116,7 +116,7 @@ Cloudflare menyediakan jalur akses HTTPS menuju backend Python di host origin. G
    waitress-serve --listen=127.0.0.1:3000 --threads=6 server:application
    ```
 
-4. Buka URL HTTPS dan coba daftar, masuk, kuis, kotak pesan, dan instal PWA. Gunakan pengaturan cache Cloudflare standar atau aturan khusus untuk aset statis. Lewati cache untuk `/api/*`, `/akun`, dan `/dashboard`. Terapkan pembatasan akses admin serta pemantauan di host origin.
+4. Buka URL HTTPS dan coba daftar, masuk, kuis, kotak pesan, dan instal PWA. Gunakan pengaturan cache Cloudflare standar atau aturan khusus untuk aset statis. Lewati cache untuk `/api/*`, `/auth/login`, `/akun`, dan `/dashboard`. Terapkan pembatasan akses admin serta pemantauan di host origin.
 
 Jika belum punya domain dan hanya perlu demonstrasi visual sementara, [Cloudflare Quick Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) memberi subdomain acak. Setelah URL muncul, jalankan ulang aplikasi dengan `JDN_ORIGIN` persis sama untuk menguji mutasi. URL berubah ketika tunnel diganti. Gunakan domain yang sudah dimiliki jika perlu alamat stabil tanpa pembelian baru. Kuota dan tarif layanan dikelola penyedia. Belum ada proyek Supabase atau tunnel Cloudflare yang dibuat untuk repositori ini.
 

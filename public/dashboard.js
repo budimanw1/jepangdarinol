@@ -117,14 +117,14 @@ submitForm(interest, async data => {
 });
 submitForm(document.querySelector('#password-form'), async data => {
   await request('/api/password', data);
-  location.replace('/akun');
+  location.replace('/auth/login');
   return 'Kata sandi diperbarui. Silakan masuk kembali.';
 });
 logout.addEventListener('click', async () => {
   logout.disabled = true;
   try {
     await request('/api/logout', {});
-    location.replace('/akun');
+    location.replace('/auth/login');
   } catch (error) {
     statusMessage.textContent = error.message;
     logout.disabled = false;
