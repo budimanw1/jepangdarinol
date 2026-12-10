@@ -64,8 +64,8 @@ async function openWorkspace() {
     statusMessage.textContent = '';
     return;
   }
-  const { progress, mail } = await request('/api/dashboard');
-  window.accountProgress = progress;
+  window.learningDashboard = await request('/api/dashboard');
+  const { mail } = window.learningDashboard;
   document.querySelector('#greeting').textContent = 'Halo, ' + user.name + '!';
   auth.hidden = true;
   workspace.hidden = false;

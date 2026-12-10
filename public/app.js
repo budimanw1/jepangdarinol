@@ -3,61 +3,154 @@ async function setupLessons() {
   const progress = document.querySelector('#progress');
   const dialog = document.querySelector('#modal');
   const content = document.querySelector('#dialog-content');
+  const recommendation = document.querySelector('#recommendation');
+  const skills = document.querySelector('#skill-list');
+  const account = document.body.dataset.dashboard === 'true' || Boolean(await request('/api/session')
+    .then(({ user }) => user).catch(() => null));
   let lessons;
+  let saved = [];
+  let best = {};
+  const storageKey = 'jepangdarinol-completed';
+  const scoreKey = 'jepangdarinol-n5-scores';
   try {
     lessons = await request('/api/lessons');
+    if (account) {
+      const dashboard = window.learningDashboard || await request('/api/dashboard');
+      saved = dashboard.progress;
+      best = dashboard.best || {};
+    } else {
+      saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+      best = JSON.parse(localStorage.getItem(scoreKey) ?? '{}') || {};
+    }
   } catch (error) {
-    cards.textContent = error.message;
-    return;
+    if (!lessons) {
+      cards.textContent = error.message;
+      return;
+    }
+    if (account) cards.textContent = error.message;
   }
-  const storageKey = 'jepangdarinol-completed';
-  let saved = [];
-  try {
-    saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-  } catch {}
-  if (document.body.dataset.dashboard === 'true') saved = window.accountProgress;
   const completed = new Set(lessons.filter(lesson => Array.isArray(saved) && saved.includes(lesson.id)).map(lesson => lesson.id));
+  if (typeof best !== 'object' || Array.isArray(best)) best = {};
+  function groupLessons(key) {
+    const groups = new Map();
+    for (const lesson of lessons) {
+      if (!groups.has(lesson[key])) groups.set(lesson[key], []);
+      groups.get(lesson[key]).push(lesson);
+    }
+    return groups;
+  }
 
   function renderProgress() {
     progress.textContent = completed.size + ' dari ' + lessons.length + ' selesai';
-    for (const card of cards.querySelectorAll('button')) {
-      card.querySelector('.card-action').textContent = completed.has(card.dataset.lesson) ? '✓ Selesai · Ulangi materi' : 'Buka materi →';
+    for (const card of cards.querySelectorAll('[data-lesson]')) {
+      const id = card.dataset.lesson;
+      const score = Number.isFinite(best[id]) ? ' · Terbaik ' + best[id] + '%' : '';
+      card.querySelector('.card-action').textContent = (completed.has(id) ? '✓ Selesai' : 'Buka materi →') + score;
     }
+    const next = lessons.find(lesson => !completed.has(lesson.id));
+    recommendation.replaceChildren();
+    const label = document.createElement('strong');
+    label.textContent = next ? 'Rekomendasi berikutnya' : 'Jalur latihan selesai';
+    const summary = document.createElement('p');
+    summary.textContent = next
+      ? next.title + (Number.isFinite(best[next.id]) ? ' · Ulangi materi dan periksa pembahasan kuis.' : ' · Pelajaran berikutnya dalam jalur N5.')
+      : 'Ulangi simulasi mini untuk menyegarkan ingatan.';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button primary compact';
+    button.textContent = next ? 'Buka rekomendasi →' : 'Ulangi simulasi →';
+    button.addEventListener('click', () => openLesson(next || lessons.at(-1)));
+    recommendation.append(label, summary, button);
+    if (skills) {
+      skills.replaceChildren();
+      for (const [skill, units] of groupLessons('skill')) {
+        const tile = document.createElement('li');
+        const count = units.filter(lesson => completed.has(lesson.id)).length;
+        tile.textContent = skill + ' · ' + count + '/' + units.length;
+        skills.append(tile);
+      }
+    }
+  }
+
+  function playJapanese(text, status) {
+    if (!('speechSynthesis' in window)) {
+      status.textContent = 'Perangkat ini belum mendukung pemutaran suara.';
+      return;
+    }
+    const voice = speechSynthesis.getVoices().find(item => /^ja(?:[-_]|$)/i.test(item.lang));
+    if (!voice) {
+      status.textContent = 'Suara Jepang belum tersedia. Aktifkan suara Jepang di pengaturan perangkat, lalu coba lagi.';
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = 'ja-JP';
+    utterance.rate = 0.82;
+    utterance.onerror = () => { status.textContent = 'Suara Jepang gagal diputar.'; };
+    speechSynthesis.cancel();
+    status.textContent = '';
+    speechSynthesis.speak(utterance);
   }
 
   function openLesson(lesson) {
     content.innerHTML = `
-      <p class="eyebrow">MATERI PEMULA</p>
+      <p class="eyebrow">${lesson.stage}</p>
       <h2 id="dialog-title">${lesson.title}</h2>
       <p class="sub">${lesson.explanation}</p>
-      <div class="examples ${lesson.id === 'ungkapan' ? 'examples-wide' : ''}">
+      ${lesson.passage ? `<blockquote class="reading-passage" lang="ja">${lesson.passage}</blockquote>` : ''}
+      ${lesson.examples.length ? `<div class="examples">
         ${lesson.examples.map(([symbol, reading]) => `<div class="example"><span lang="ja">${symbol}</span>${reading}</div>`).join('')}
-      </div>
+      </div>` : ''}
       <form id="quiz">
-        <fieldset><legend>${lesson.question}</legend>
-          ${lesson.options.map(option => `<label class="option"><input type="radio" name="answer" value="${option}" required> ${option}</label>`).join('')}
-        </fieldset>
+        ${lesson.questions.map((question, index) => `<fieldset><legend>${index + 1}. ${question.prompt}</legend>
+          ${question.audio ? `<button type="button" class="button secondary compact" data-audio="${index}">▶ Putar soal ${index + 1}</button><p class="audio-status" role="status"></p>` : ''}
+          ${question.options.map(option => `<label class="option"><input type="radio" name="answer-${index}" required> ${option}</label>`).join('')}
+        </fieldset>`).join('')}
         <button class="button primary" type="submit">Cek jawaban</button>
-        <p class="feedback" role="status"></p>
+        <p class="feedback" role="status"></p><ol class="quiz-results"></ol>
       </form>`;
     const quiz = content.querySelector('#quiz');
+    const fields = Array.from(quiz.querySelectorAll('fieldset'));
+    fields.forEach((field, index) => {
+      Array.from(field.querySelectorAll('input')).forEach((input, option) => {
+        input.value = lesson.questions[index].options[option];
+      });
+    });
+    for (const audio of quiz.querySelectorAll('[data-audio]')) {
+      audio.addEventListener('click', () => playJapanese(lesson.questions[Number(audio.dataset.audio)].audio, audio.nextElementSibling));
+    }
+    let attempt;
+    let lastSelection;
     quiz.addEventListener('submit', async event => {
       event.preventDefault();
       const feedback = quiz.querySelector('.feedback');
-      const answer = new FormData(quiz).get('answer');
-      const submit = quiz.querySelector('button');
+      const answers = fields.map(field => field.querySelector('input:checked').value);
+      const selection = JSON.stringify(answers);
+      if (selection !== lastSelection) attempt = crypto.randomUUID();
+      lastSelection = selection;
+      const submit = quiz.querySelector('[type=submit]');
       submit.disabled = true;
       try {
-        const result = await request('/api/quiz', { lesson: lesson.id, answer, account: document.body.dataset.dashboard === 'true' });
-        if (!result.correct) {
-          feedback.textContent = 'Coba lagi. Lihat contoh di atas dan pilih jawaban lain.';
-          return;
+        const result = await request('/api/quiz', { lesson: lesson.id, answers, attempt, account });
+        lastSelection = null;
+        const percent = Math.floor(result.score * 100 / result.total);
+        best[lesson.id] = Math.max(best[lesson.id] || 0, percent);
+        if (result.passed) completed.add(lesson.id);
+        if (!account) {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify([...completed]));
+            localStorage.setItem(scoreKey, JSON.stringify(best));
+          } catch {}
         }
-        completed.add(lesson.id);
-        if (document.body.dataset.dashboard !== 'true') {
-          try { localStorage.setItem(storageKey, JSON.stringify([...completed])); } catch {}
+        feedback.textContent = result.score + '/' + result.total + ' benar. ' +
+          (result.passed ? 'Pelajaran selesai.' : 'Target latihan 70%. Tinjau pembahasan dan coba lagi.');
+        const results = quiz.querySelector('.quiz-results');
+        results.replaceChildren();
+        for (const item of result.results) {
+          const line = document.createElement('li');
+          line.textContent = (item.correct ? 'Benar · ' : 'Perlu diulang · ') + item.explanation;
+          results.append(line);
         }
-        feedback.textContent = 'Benar! Pelajaran ini sudah selesai.';
         renderProgress();
       } catch (error) {
         feedback.textContent = error.message;
@@ -68,14 +161,28 @@ async function setupLessons() {
     dialog.showModal();
   }
 
-  for (const lesson of lessons) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'card';
-    card.dataset.lesson = lesson.id;
-    card.innerHTML = `<span class="kana" lang="ja" aria-hidden="true">${lesson.icon}</span><span class="card-title">${lesson.title}</span><span class="card-description">${lesson.description}</span><span class="card-action"></span>`;
-    card.addEventListener('click', () => openLesson(lesson));
-    cards.append(card);
+  dialog.addEventListener('close', () => {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  });
+  let stageNumber = 0;
+  for (const [stage, units] of groupLessons('stage')) {
+    const block = document.createElement('section');
+    block.className = 'path-stage';
+    const title = document.createElement('h3');
+    title.textContent = ++stageNumber + '. ' + stage;
+    const grid = document.createElement('div');
+    grid.className = 'cards';
+    for (const lesson of units) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'card';
+      card.dataset.lesson = lesson.id;
+      card.innerHTML = `<span class="kana" lang="ja" aria-hidden="true">${lesson.icon}</span><span class="card-title">${lesson.title}</span><span class="card-description">${lesson.description}</span><span class="card-action"></span>`;
+      card.addEventListener('click', () => openLesson(lesson));
+      grid.append(card);
+    }
+    block.append(title, grid);
+    cards.append(block);
   }
   renderProgress();
 }
@@ -99,7 +206,7 @@ for (const plan of planList ? plans : []) {
     card.innerHTML = `
       <h3>${plan.name}</h3>
       <p class="price">${price}</p>
-      <p class="plan-description">Tiga materi pemula dan kuis.</p>
+      <p class="plan-description">Jalur N5 dan kuis interaktif.</p>
       <a class="button primary" href="#belajar">Mulai gratis <span aria-hidden="true">→</span></a>`;
     planList.append(card);
     continue;

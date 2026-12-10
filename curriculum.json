@@ -27,13 +27,123 @@
         "o"
       ]
     ],
-    "question": "Huruf mana yang dibaca “u”?",
-    "options": [
-      "い",
-      "う",
-      "え"
+    "stage": "Huruf dan bunyi",
+    "skill": "Huruf",
+    "questions": [
+      {
+        "prompt": "Huruf mana yang dibaca “u”?",
+        "options": [
+          "い",
+          "う",
+          "え"
+        ],
+        "answer": "う",
+        "explanation": "う dibaca u."
+      },
+      {
+        "prompt": "Mana yang dibaca “a”?",
+        "options": [
+          "あ",
+          "い",
+          "お"
+        ],
+        "answer": "あ",
+        "explanation": "あ adalah vokal a."
+      },
+      {
+        "prompt": "Bagaimana membaca あい?",
+        "options": [
+          "ao",
+          "ai",
+          "ei"
+        ],
+        "answer": "ai",
+        "explanation": "あ = a dan い = i."
+      }
+    ]
+  },
+  {
+    "id": "hiragana-lanjutan",
+    "stage": "Huruf dan bunyi",
+    "skill": "Huruf",
+    "icon": "か",
+    "title": "Hiragana dasar dan bunyi gabungan",
+    "description": "Pelajari baris konsonan dan perubahan bunyi.",
+    "explanation": "Baris か, さ, た, な, は, ま, や, ら, わ melengkapi vokal. Tanda dakuten mengubah か menjadi が. や kecil pada きゃ membentuk kya, sedangkan っ kecil menahan konsonan berikutnya.",
+    "examples": [
+      [
+        "か き く け こ",
+        "ka ki ku ke ko"
+      ],
+      [
+        "さ し す せ そ",
+        "sa shi su se so"
+      ],
+      [
+        "た ち つ て と",
+        "ta chi tsu te to"
+      ],
+      [
+        "な に ぬ ね の",
+        "na ni nu ne no"
+      ],
+      [
+        "は ひ ふ へ ほ",
+        "ha hi fu he ho"
+      ],
+      [
+        "ま み む め も",
+        "ma mi mu me mo"
+      ],
+      [
+        "や ゆ よ",
+        "ya yu yo"
+      ],
+      [
+        "ら り る れ ろ",
+        "ra ri ru re ro"
+      ],
+      [
+        "わ を ん",
+        "wa o n"
+      ],
+      [
+        "きゃ がっこう",
+        "kya, gakkō"
+      ]
     ],
-    "answer": "う"
+    "questions": [
+      {
+        "prompt": "Bagaimana membaca し?",
+        "options": [
+          "si",
+          "shi",
+          "chi"
+        ],
+        "answer": "shi",
+        "explanation": "し lazim ditulis shi dalam romanisasi Hepburn."
+      },
+      {
+        "prompt": "Bagaimana membaca きゃ?",
+        "options": [
+          "kiya",
+          "kya",
+          "sha"
+        ],
+        "answer": "kya",
+        "explanation": "ゃ kecil bergabung dengan き menjadi kya."
+      },
+      {
+        "prompt": "Apa fungsi っ kecil dalam がっこう?",
+        "options": [
+          "Memanjangkan vokal i",
+          "Menahan konsonan k",
+          "Menambah bunyi tsu"
+        ],
+        "answer": "Menahan konsonan k",
+        "explanation": "っ kecil menandai konsonan rangkap sebelum こ."
+      }
+    ]
   },
   {
     "id": "katakana",
@@ -63,13 +173,131 @@
         "o"
       ]
     ],
-    "question": "Huruf mana yang dibaca “o”?",
-    "options": [
-      "ア",
-      "エ",
-      "オ"
+    "stage": "Huruf dan bunyi",
+    "skill": "Huruf",
+    "questions": [
+      {
+        "prompt": "Huruf mana yang dibaca “o”?",
+        "options": [
+          "ア",
+          "エ",
+          "オ"
+        ],
+        "answer": "オ",
+        "explanation": "オ dibaca o."
+      },
+      {
+        "prompt": "Mana yang dibaca “e”?",
+        "options": [
+          "ウ",
+          "エ",
+          "イ"
+        ],
+        "answer": "エ",
+        "explanation": "エ adalah vokal e."
+      },
+      {
+        "prompt": "Mana yang dibaca “a”?",
+        "options": [
+          "オ",
+          "ウ",
+          "ア"
+        ],
+        "answer": "ア",
+        "explanation": "ア adalah vokal a."
+      }
+    ]
+  },
+  {
+    "id": "katakana-lanjutan",
+    "stage": "Huruf dan bunyi",
+    "skill": "Huruf",
+    "icon": "カ",
+    "title": "Katakana dan kata serapan",
+    "description": "Baca kata serapan dengan katakana.",
+    "explanation": "Katakana mengikuti pola bunyi kana yang sama. Tanda ー memanjangkan vokal sebelumnya. ッ kecil menandai konsonan rangkap.",
+    "examples": [
+      [
+        "カ キ ク ケ コ",
+        "ka ki ku ke ko"
+      ],
+      [
+        "サ シ ス セ ソ",
+        "sa shi su se so"
+      ],
+      [
+        "タ チ ツ テ ト",
+        "ta chi tsu te to"
+      ],
+      [
+        "ナ ニ ヌ ネ ノ",
+        "na ni nu ne no"
+      ],
+      [
+        "ハ ヒ フ ヘ ホ",
+        "ha hi fu he ho"
+      ],
+      [
+        "マ ミ ム メ モ",
+        "ma mi mu me mo"
+      ],
+      [
+        "ヤ ユ ヨ",
+        "ya yu yo"
+      ],
+      [
+        "ラ リ ル レ ロ",
+        "ra ri ru re ro"
+      ],
+      [
+        "ワ ヲ ン",
+        "wa o n"
+      ],
+      [
+        "コーヒー",
+        "kopi"
+      ],
+      [
+        "バス",
+        "bus"
+      ],
+      [
+        "チケット",
+        "tiket"
+      ]
     ],
-    "answer": "オ"
+    "questions": [
+      {
+        "prompt": "Apa fungsi ー dalam コーヒー?",
+        "options": [
+          "Memanjangkan vokal",
+          "Mengubah kata ke bentuk lampau",
+          "Membunyikan huruf n"
+        ],
+        "answer": "Memanjangkan vokal",
+        "explanation": "ー memperpanjang vokal yang mendahuluinya."
+      },
+      {
+        "prompt": "Manakah yang berarti bus?",
+        "options": [
+          "バス",
+          "コーヒー",
+          "チケット"
+        ],
+        "answer": "バス",
+        "explanation": "バス berasal dari kata bus."
+      },
+      {
+        "prompt": "Bagaimana membaca チ?",
+        "options": [
+          "shi",
+          "chi",
+          "ke"
+        ],
+        "answer": "chi",
+        "explanation": "チ adalah bentuk katakana untuk chi."
+      }
+    ]
   },
   {
     "id": "ungkapan",
@@ -91,12 +319,732 @@
         "Terima kasih"
       ]
     ],
-    "question": "Apa arti ありがとうございます?",
-    "options": [
-      "Selamat pagi",
-      "Selamat siang",
-      "Terima kasih"
+    "stage": "Kosakata dan kanji",
+    "skill": "Kosakata",
+    "questions": [
+      {
+        "prompt": "Apa arti ありがとうございます?",
+        "options": [
+          "Selamat pagi",
+          "Selamat siang",
+          "Terima kasih"
+        ],
+        "answer": "Terima kasih",
+        "explanation": "ありがとうございます digunakan untuk berterima kasih."
+      },
+      {
+        "prompt": "Sapaan sopan mana yang cocok di pagi hari?",
+        "options": [
+          "こんにちは",
+          "おはようございます",
+          "ありがとうございます"
+        ],
+        "answer": "おはようございます",
+        "explanation": "Sapaan sopan pagi hari adalah おはようございます."
+      },
+      {
+        "prompt": "Apa arti こんにちは?",
+        "options": [
+          "Selamat siang",
+          "Terima kasih",
+          "Selamat malam"
+        ],
+        "answer": "Selamat siang",
+        "explanation": "こんにちは biasanya digunakan pada siang hari."
+      }
+    ]
+  },
+  {
+    "id": "angka-waktu",
+    "stage": "Kosakata dan kanji",
+    "skill": "Kosakata",
+    "icon": "時",
+    "title": "Angka, hari, dan waktu",
+    "description": "Baca angka dan waktu untuk rutinitas harian.",
+    "explanation": "Tambahkan 時 (ji) untuk jam dan 分 (fun/pun) untuk menit. Hafalkan bentuk khusus seperti よじ untuk pukul empat dan はん untuk setengah jam.",
+    "examples": [
+      [
+        "一 二 三",
+        "satu, dua, tiga"
+      ],
+      [
+        "七時半",
+        "しちじはん · pukul 07.30"
+      ],
+      [
+        "八時に",
+        "はちじに · pukul delapan"
+      ],
+      [
+        "月曜日",
+        "げつようび · Senin"
+      ],
+      [
+        "今日 明日",
+        "きょう · hari ini, あした · besok"
+      ]
     ],
-    "answer": "Terima kasih"
+    "questions": [
+      {
+        "prompt": "Apa bacaan 四時?",
+        "options": [
+          "しじ",
+          "よじ",
+          "よんじ"
+        ],
+        "answer": "よじ",
+        "explanation": "四時 dibaca よじ."
+      },
+      {
+        "prompt": "七時半 menunjukkan jam berapa?",
+        "options": [
+          "07.00",
+          "07.30",
+          "08.30"
+        ],
+        "answer": "07.30",
+        "explanation": "半 berarti setengah lewat."
+      },
+      {
+        "prompt": "Apa arti 月曜日?",
+        "options": [
+          "Senin",
+          "Selasa",
+          "Minggu"
+        ],
+        "answer": "Senin",
+        "explanation": "月曜日 berarti Senin."
+      }
+    ]
+  },
+  {
+    "id": "kosakata-rutin",
+    "stage": "Kosakata dan kanji",
+    "skill": "Kosakata",
+    "icon": "食",
+    "title": "Rutinitas dan tempat",
+    "description": "Kenali kata kerja dan tempat yang sering muncul.",
+    "explanation": "Catat kata kerja bersama objek atau tempatnya. Pasangan seperti ごはんを食べます membantu mengingat arti dan konteks.",
+    "examples": [
+      [
+        "学校",
+        "がっこう · sekolah"
+      ],
+      [
+        "駅",
+        "えき · stasiun"
+      ],
+      [
+        "水",
+        "みず · air"
+      ],
+      [
+        "ごはん",
+        "nasi atau makan"
+      ],
+      [
+        "食べます",
+        "たべます · makan"
+      ],
+      [
+        "飲みます",
+        "のみます · minum"
+      ],
+      [
+        "行きます",
+        "いきます · pergi"
+      ],
+      [
+        "読みます",
+        "よみます · membaca"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "Apa arti 駅?",
+        "options": [
+          "Sekolah",
+          "Stasiun",
+          "Rumah"
+        ],
+        "answer": "Stasiun",
+        "explanation": "駅 dibaca えき dan berarti stasiun."
+      },
+      {
+        "prompt": "Kata kerja untuk minum adalah…",
+        "options": [
+          "行きます",
+          "読みます",
+          "飲みます"
+        ],
+        "answer": "飲みます",
+        "explanation": "飲みます berarti minum."
+      },
+      {
+        "prompt": "Apa arti 本を読みます?",
+        "options": [
+          "Membaca buku",
+          "Minum air",
+          "Membeli tiket"
+        ],
+        "answer": "Membaca buku",
+        "explanation": "本 berarti buku dan 読みます berarti membaca."
+      }
+    ]
+  },
+  {
+    "id": "kanji-dasar",
+    "stage": "Kosakata dan kanji",
+    "skill": "Kanji",
+    "icon": "日",
+    "title": "Kanji dalam kata",
+    "description": "Latih kanji dasar melalui kata dan konteks.",
+    "explanation": "Ingat kanji melalui kata yang utuh. 日 dibaca にち dalam 日曜日 dan に dalam 日本 (にほん). Pelajari bacaan per kata.",
+    "examples": [
+      [
+        "日曜日",
+        "にちようび · Minggu"
+      ],
+      [
+        "日本",
+        "にほん · Jepang"
+      ],
+      [
+        "山",
+        "やま · gunung"
+      ],
+      [
+        "川",
+        "かわ · sungai"
+      ],
+      [
+        "人",
+        "ひと · orang"
+      ],
+      [
+        "大きい",
+        "おおきい · besar"
+      ],
+      [
+        "小さい",
+        "ちいさい · kecil"
+      ],
+      [
+        "木",
+        "き · pohon"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "Mana yang berarti gunung?",
+        "options": [
+          "川",
+          "山",
+          "木"
+        ],
+        "answer": "山",
+        "explanation": "山 dibaca やま."
+      },
+      {
+        "prompt": "Apa arti 小さい?",
+        "options": [
+          "Besar",
+          "Kecil",
+          "Tinggi"
+        ],
+        "answer": "Kecil",
+        "explanation": "小さい dibaca ちいさい."
+      },
+      {
+        "prompt": "Bagaimana membaca 日本 dalam contoh ini?",
+        "options": [
+          "にほん",
+          "にちよう",
+          "ひと"
+        ],
+        "answer": "にほん",
+        "explanation": "日本 dapat dibaca にほん, juga にっぽん pada penggunaan lain."
+      }
+    ]
+  },
+  {
+    "id": "kalimat-partikel",
+    "stage": "Tata bahasa",
+    "skill": "Tata bahasa",
+    "icon": "は",
+    "title": "Kalimat dasar dan partikel",
+    "description": "Gunakan です, は, も, dan の.",
+    "explanation": "Dalam A は B です, は menandai topik dan dibaca wa. も berarti juga. の menghubungkan nomina, misalnya pemilik dan benda.",
+    "examples": [
+      [
+        "わたしは学生です。",
+        "Saya pelajar."
+      ],
+      [
+        "わたしも学生です。",
+        "Saya juga pelajar."
+      ],
+      [
+        "わたしの本です。",
+        "Ini buku saya."
+      ],
+      [
+        "学生ですか。",
+        "Apakah kamu pelajar?"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "わたし＿学生です。 Mana partikel topik?",
+        "options": [
+          "は",
+          "を",
+          "で"
+        ],
+        "answer": "は",
+        "explanation": "は menandai topik."
+      },
+      {
+        "prompt": "わたし＿本 menyatakan buku saya.",
+        "options": [
+          "も",
+          "の",
+          "を"
+        ],
+        "answer": "の",
+        "explanation": "の menyatakan hubungan kepemilikan."
+      },
+      {
+        "prompt": "Apa fungsi か di akhir 学生ですか?",
+        "options": [
+          "Menandai pertanyaan",
+          "Menyatakan kepemilikan",
+          "Menunjukkan lokasi"
+        ],
+        "answer": "Menandai pertanyaan",
+        "explanation": "か mengubah kalimat menjadi pertanyaan sopan."
+      }
+    ]
+  },
+  {
+    "id": "kata-kerja",
+    "stage": "Tata bahasa",
+    "skill": "Tata bahasa",
+    "icon": "動",
+    "title": "Kata kerja bentuk sopan",
+    "description": "Bentuk positif, negatif, dan lampau.",
+    "explanation": "Mulai dari bentuk ます. Ganti dengan ません untuk negatif nonlampau, ました untuk lampau positif, dan ませんでした untuk lampau negatif.",
+    "examples": [
+      [
+        "食べます",
+        "makan atau akan makan"
+      ],
+      [
+        "食べません",
+        "tidak makan"
+      ],
+      [
+        "食べました",
+        "sudah makan"
+      ],
+      [
+        "食べませんでした",
+        "tidak makan pada waktu lampau"
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "Pilih bentuk lampau positif dari 食べます.",
+        "options": [
+          "食べました",
+          "食べません",
+          "食べませんでした"
+        ],
+        "answer": "食べました",
+        "explanation": "Akhiran ました menunjukkan lampau positif."
+      },
+      {
+        "prompt": "きのう、パンを食べませんでした。 Apa artinya?",
+        "options": [
+          "Kemarin saya tidak makan roti",
+          "Besok saya makan roti",
+          "Kemarin saya membeli roti"
+        ],
+        "answer": "Kemarin saya tidak makan roti",
+        "explanation": "きのう berarti kemarin. ませんでした menyatakan negatif lampau."
+      },
+      {
+        "prompt": "Pilih bentuk negatif nonlampau dari 読みます.",
+        "options": [
+          "読みました",
+          "読みません",
+          "読みませんでした"
+        ],
+        "answer": "読みません",
+        "explanation": "ません menunjukkan negatif nonlampau."
+      }
+    ]
+  },
+  {
+    "id": "partikel-tempat",
+    "stage": "Tata bahasa",
+    "skill": "Tata bahasa",
+    "icon": "で",
+    "title": "Tempat, tujuan, dan objek",
+    "description": "Bedakan fungsi を, で, dan に.",
+    "explanation": "Gunakan を untuk objek, で untuk tempat berlangsungnya aksi, dan に untuk tujuan atau waktu tertentu.",
+    "examples": [
+      [
+        "本を読みます。",
+        "Membaca buku."
+      ],
+      [
+        "図書館で読みます。",
+        "Membaca di perpustakaan."
+      ],
+      [
+        "学校に行きます。",
+        "Pergi ke sekolah."
+      ],
+      [
+        "七時に起きます。",
+        "Bangun pukul tujuh."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "図書館＿本を読みます。",
+        "options": [
+          "に",
+          "を",
+          "で"
+        ],
+        "answer": "で",
+        "explanation": "で menandai tempat aksi membaca."
+      },
+      {
+        "prompt": "七時＿起きます。",
+        "options": [
+          "に",
+          "を",
+          "は"
+        ],
+        "answer": "に",
+        "explanation": "に dapat menandai waktu tertentu."
+      },
+      {
+        "prompt": "水＿飲みます。",
+        "options": [
+          "を",
+          "で",
+          "に"
+        ],
+        "answer": "を",
+        "explanation": "を menandai objek 水."
+      }
+    ]
+  },
+  {
+    "id": "sifat-keberadaan",
+    "stage": "Tata bahasa",
+    "skill": "Tata bahasa",
+    "icon": "有",
+    "title": "Sifat dan keberadaan",
+    "description": "Pahami kata sifat dan あります / います.",
+    "explanation": "Kata sifat い langsung mendahului nomina. Kata sifat な memakai な sebelum nomina. あります untuk benda dan います untuk orang atau hewan.",
+    "examples": [
+      [
+        "大きい本",
+        "buku besar"
+      ],
+      [
+        "静かな町",
+        "kota yang tenang"
+      ],
+      [
+        "机の上に本があります。",
+        "Ada buku di atas meja."
+      ],
+      [
+        "公園に犬がいます。",
+        "Ada anjing di taman."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "Pilih frasa yang berarti “kota yang tenang”.",
+        "options": [
+          "静か町",
+          "静かな町",
+          "静かの町"
+        ],
+        "answer": "静かな町",
+        "explanation": "静か adalah kata sifat な."
+      },
+      {
+        "prompt": "机の上に本が＿。",
+        "options": [
+          "います",
+          "あります",
+          "読みます"
+        ],
+        "answer": "あります",
+        "explanation": "本 adalah benda, sehingga gunakan あります."
+      },
+      {
+        "prompt": "Pilih kalimat “Ada kucing di taman”.",
+        "options": [
+          "公園に猫がいます。",
+          "公園で猫があります。",
+          "公園に本があります。"
+        ],
+        "answer": "公園に猫がいます。",
+        "explanation": "猫 adalah hewan, sehingga gunakan います."
+      }
+    ]
+  },
+  {
+    "id": "bentuk-te",
+    "stage": "Tata bahasa",
+    "skill": "Tata bahasa",
+    "icon": "て",
+    "title": "Bentuk て dan permintaan",
+    "description": "Gunakan pola 〜てください dan 〜ています.",
+    "explanation": "Bentuk て berbeda menurut kelompok kata kerja. Pelajari pasangan umum terlebih dahulu. Tambahkan ください untuk permintaan dan います untuk aksi yang sedang berlangsung pada contoh ini.",
+    "examples": [
+      [
+        "食べます → 食べて",
+        "makan"
+      ],
+      [
+        "読みます → 読んで",
+        "membaca"
+      ],
+      [
+        "待ちます → 待って",
+        "menunggu"
+      ],
+      [
+        "待ってください。",
+        "Tolong tunggu."
+      ],
+      [
+        "本を読んでいます。",
+        "Sedang membaca buku."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "Pilih bentuk て dari 読みます.",
+        "options": [
+          "読んで",
+          "読みて",
+          "読って"
+        ],
+        "answer": "読んで",
+        "explanation": "読みます menjadi 読んで."
+      },
+      {
+        "prompt": "Apa arti 待ってください?",
+        "options": [
+          "Tolong tunggu",
+          "Sedang menunggu",
+          "Sudah menunggu"
+        ],
+        "answer": "Tolong tunggu",
+        "explanation": "〜てください menyampaikan permintaan."
+      },
+      {
+        "prompt": "Manakah yang berarti “sedang makan”?",
+        "options": [
+          "食べました",
+          "食べてください",
+          "食べています"
+        ],
+        "answer": "食べています",
+        "explanation": "食べています menyatakan aksi makan yang sedang berlangsung."
+      }
+    ]
+  },
+  {
+    "id": "membaca-pesan",
+    "stage": "Baca dan dengarkan",
+    "skill": "Membaca",
+    "icon": "読",
+    "title": "Membaca jadwal dan pesan",
+    "description": "Temukan informasi waktu, tempat, dan kegiatan.",
+    "explanation": "Baca teks sekali untuk memahami konteks. Baca ulang untuk mencari angka, penanda waktu, atau lokasi.",
+    "examples": [],
+    "questions": [
+      {
+        "prompt": "Ke mana Mika pergi pada pagi hari?",
+        "options": [
+          "Stasiun",
+          "Perpustakaan",
+          "Sekolah"
+        ],
+        "answer": "Perpustakaan",
+        "explanation": "図書館 berarti perpustakaan."
+      },
+      {
+        "prompt": "Pukul berapa Mika pergi?",
+        "options": [
+          "09.00",
+          "10.00",
+          "12.00"
+        ],
+        "answer": "10.00",
+        "explanation": "十時 berarti pukul sepuluh."
+      },
+      {
+        "prompt": "Dengan siapa Mika makan siang?",
+        "options": [
+          "Guru",
+          "Ibu",
+          "Teman"
+        ],
+        "answer": "Teman",
+        "explanation": "友だちと berarti bersama teman."
+      }
+    ],
+    "passage": "土曜日、ミカさんは朝十時に図書館に行きます。そこで本を読みます。十二時に友だちと昼ごはんを食べます。"
+  },
+  {
+    "id": "menyimak-rutin",
+    "stage": "Baca dan dengarkan",
+    "skill": "Menyimak",
+    "icon": "聴",
+    "title": "Menyimak percakapan singkat",
+    "description": "Tangkap waktu, lokasi, dan pilihan dalam audio.",
+    "explanation": "Putar audio, lalu pilih jawaban dari informasi yang terdengar. Tersedia suara Jepang jika perangkat memiliki suara bahasa Jepang yang aktif.",
+    "examples": [],
+    "questions": [
+      {
+        "prompt": "Pukul berapa pembicara bangun?",
+        "options": [
+          "06.00",
+          "07.00",
+          "08.00"
+        ],
+        "answer": "07.00",
+        "explanation": "七時 adalah pukul tujuh.",
+        "audio": "毎朝、七時に起きます。"
+      },
+      {
+        "prompt": "Ke mana pembicara akan pergi besok?",
+        "options": [
+          "Taman",
+          "Sekolah",
+          "Perpustakaan"
+        ],
+        "answer": "Taman",
+        "explanation": "公園 berarti taman.",
+        "audio": "明日、公園に行きます。"
+      },
+      {
+        "prompt": "Apa yang diminta pembicara?",
+        "options": [
+          "Kopi",
+          "Teh",
+          "Air"
+        ],
+        "answer": "Air",
+        "explanation": "水 berarti air.",
+        "audio": "すみません。水をください。"
+      }
+    ]
+  },
+  {
+    "id": "simulasi-n5",
+    "stage": "Simulasi N5",
+    "skill": "Simulasi",
+    "icon": "試",
+    "title": "Simulasi mini N5",
+    "description": "Kerjakan soal campuran untuk mengecek dasar N5.",
+    "explanation": "Jawab semua soal dalam satu percobaan. Hasil menggunakan penilaian latihan internal. Untuk persiapan ujian, lengkapi dengan contoh resmi JLPT.",
+    "examples": [],
+    "questions": [
+      {
+        "prompt": "Bagaimana membaca がっこう?",
+        "options": [
+          "gakō",
+          "gakkō",
+          "kakkō"
+        ],
+        "answer": "gakkō",
+        "explanation": "っ kecil menahan konsonan k."
+      },
+      {
+        "prompt": "Apa arti 月曜日?",
+        "options": [
+          "Senin",
+          "Rabu",
+          "Jumat"
+        ],
+        "answer": "Senin",
+        "explanation": "月曜日 berarti Senin."
+      },
+      {
+        "prompt": "Apa arti 山?",
+        "options": [
+          "Gunung",
+          "Sungai",
+          "Pohon"
+        ],
+        "answer": "Gunung",
+        "explanation": "山 dibaca やま."
+      },
+      {
+        "prompt": "学校＿日本語を勉強します。",
+        "options": [
+          "で",
+          "に",
+          "を"
+        ],
+        "answer": "で",
+        "explanation": "で menandai tempat kegiatan."
+      },
+      {
+        "prompt": "Pilih bentuk negatif lampau dari 飲みます.",
+        "options": [
+          "飲みました",
+          "飲みません",
+          "飲みませんでした"
+        ],
+        "answer": "飲みませんでした",
+        "explanation": "ませんでした adalah bentuk negatif lampau."
+      },
+      {
+        "prompt": "Pilih frasa “kamar yang tenang”.",
+        "options": [
+          "静か部屋",
+          "静かな部屋",
+          "静かい部屋"
+        ],
+        "answer": "静かな部屋",
+        "explanation": "Gunakan な sebelum nomina."
+      },
+      {
+        "prompt": "Menurut pesan, di mana mereka akan bertemu?",
+        "options": [
+          "Perpustakaan",
+          "Stasiun",
+          "Sekolah"
+        ],
+        "answer": "Stasiun",
+        "explanation": "駅の前 berarti di depan stasiun."
+      },
+      {
+        "prompt": "Menurut pesan, pukul berapa mereka bertemu?",
+        "options": [
+          "09.00",
+          "10.00",
+          "12.00"
+        ],
+        "answer": "10.00",
+        "explanation": "十時 berarti pukul sepuluh."
+      }
+    ],
+    "passage": "明日、十時に駅の前で会いましょう。そのあと、いっしょに昼ごはんを食べましょう。"
   }
 ]

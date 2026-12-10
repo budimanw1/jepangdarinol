@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#df0e30"><meta name="robots" content="noindex">
 <title>Dasbor — Jepang Dari Nol</title>
 <link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
-<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/dashboard.js" defer></script>
+<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/dashboard.js" defer></script><script src="/foundation.js" defer></script><script src="/study.js" defer></script>
 </head>
 <body data-dashboard="true">
 <header class="site-header app-header"><div class="wrap nav">
@@ -34,8 +34,9 @@
 <a href="#ringkasan">Ringkasan</a><a href="#belajar">Materi belajar</a><a href="#surat">Kotak masuk <span id="unread"></span></a><a href="#paket">Paket</a><a href="#keamanan">Keamanan</a><a href="/#harga">Lihat harga ↗</a>
 </aside>
 <div class="dashboard-body">
-<section id="ringkasan" class="dashboard-hero"><p class="eyebrow">Dasbor Pelajar</p><h1 id="greeting">Selamat datang!</h1><p>Pelajari Hiragana, Katakana, dan ungkapan dasar lewat contoh serta kuis.</p><a class="button primary compact" href="#belajar">Buka materi →</a></section>
-<section id="belajar" class="dashboard-section"><div class="section-meta"><h2>Materi belajar</h2><span class="progress" id="progress" aria-live="polite"></span></div><div class="cards" id="lesson-cards"></div></section>
+<section id="ringkasan" class="dashboard-hero"><p class="eyebrow">Dasbor Pelajar</p><h1 id="greeting">Selamat datang!</h1><p>Ikuti jalur JLPT N5 dan lanjutkan dari progres terakhir.</p><a class="button primary compact" href="#belajar">Buka materi →</a></section>
+<section class="dashboard-section" id="study-timer"><div class="section-meta"><h2>Pengatur waktu belajar</h2><span class="progress" id="study-count"></span></div><p class="sub">Satu sesi berisi 25 menit belajar dan 5 menit istirahat. Target disimpan di perangkat ini.</p><p class="sub">Sesi 1: 5 menit mengulang, 10 menit materi baru, dan 10 menit latihan. Sesi 2: tulis atau jawab tanpa bantuan, lalu bahas. Sesi 3 opsional: ulangi bagian yang masih sulit.</p><p><span id="study-phase">Fokus</span> · <strong id="study-clock">25:00</strong></p><label class="study-goal">Target per hari<select id="study-goal"><option value="2">2 sesi</option><option value="3">3 sesi</option></select></label><div class="actions"><button type="button" id="study-toggle" class="button primary compact">Mulai / lanjutkan</button><button type="button" id="study-reset" class="button secondary compact">Atur ulang waktu</button></div><p class="feedback" id="study-status" role="status"></p></section>
+<section id="belajar" class="dashboard-section"><div class="section-meta"><h2>Jalur belajar JLPT N5</h2><span class="progress" id="progress" aria-live="polite"></span></div><ul id="skill-list" class="skill-list" aria-label="Progres per keterampilan"></ul><div class="actions"><button class="button secondary compact kana-practice" type="button">Latihan goresan kana</button></div><div id="recommendation" class="recommendation"></div><div id="lesson-cards"></div></section>
 <section id="surat" class="dashboard-section"><h2>Kotak masuk</h2><p class="sub">Baca pemberitahuan dan kirim pesan ke tim Jepang Dari Nol dari sini.</p><div id="mail-list"></div>
 <details class="compose"><summary>Tulis pesan ke tim</summary><form id="compose-form">
 <label>Subjek<input name="subject" required minlength="3" maxlength="100"></label>
