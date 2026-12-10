@@ -72,26 +72,6 @@ async function setupLessons() {
     }
   }
 
-  function playJapanese(text, status) {
-    if (!('speechSynthesis' in window)) {
-      status.textContent = 'Perangkat ini belum mendukung pemutaran suara.';
-      return;
-    }
-    const voice = speechSynthesis.getVoices().find(item => /^ja(?:[-_]|$)/i.test(item.lang));
-    if (!voice) {
-      status.textContent = 'Suara Jepang belum tersedia. Aktifkan suara Jepang di pengaturan perangkat, lalu coba lagi.';
-      return;
-    }
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = 'ja-JP';
-    utterance.rate = 0.82;
-    utterance.onerror = () => { status.textContent = 'Suara Jepang gagal diputar.'; };
-    speechSynthesis.cancel();
-    status.textContent = '';
-    speechSynthesis.speak(utterance);
-  }
-
   function openLesson(lesson) {
     content.innerHTML = `
       <p class="eyebrow">${lesson.stage}</p>
@@ -103,7 +83,7 @@ async function setupLessons() {
       </div>` : ''}
       <form id="quiz">
         ${lesson.questions.map((question, index) => `<fieldset><legend>${index + 1}. ${question.prompt}</legend>
-          ${question.audio ? `<button type="button" class="button secondary compact" data-audio="${index}">▶ Putar soal ${index + 1}</button><p class="audio-status" role="status"></p>` : ''}
+          ${question.audio ? `<audio controls preload="none" aria-label="Audio soal ${index + 1}"><source src="${question.audio}" type="audio/mpeg"></audio><p class="audio-status" role="status"></p>` : ''}
           ${question.options.map(option => `<label class="option"><input type="radio" name="answer-${index}" required> ${option}</label>`).join('')}
         </fieldset>`).join('')}
         <button class="button primary" type="submit">Cek jawaban</button>
@@ -116,8 +96,14 @@ async function setupLessons() {
         input.value = lesson.questions[index].options[option];
       });
     });
-    for (const audio of quiz.querySelectorAll('[data-audio]')) {
-      audio.addEventListener('click', () => playJapanese(lesson.questions[Number(audio.dataset.audio)].audio, audio.nextElementSibling));
+    const players = quiz.querySelectorAll('audio');
+    for (const audio of players) {
+      audio.addEventListener('play', () => {
+        for (const other of players) if (other !== audio) other.pause();
+      });
+      audio.querySelector('source').addEventListener('error', () => {
+        audio.nextElementSibling.textContent = 'Audio belum dapat dimuat. Periksa koneksi lalu buka ulang materi.';
+      });
     }
     let attempt;
     let lastSelection;
@@ -162,7 +148,7 @@ async function setupLessons() {
   }
 
   dialog.addEventListener('close', () => {
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    for (const audio of content.querySelectorAll('audio')) audio.pause();
   });
   let stageNumber = 0;
   for (const [stage, units] of groupLessons('stage')) {

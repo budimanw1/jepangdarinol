@@ -1,6 +1,6 @@
-const cacheName = 'jdn-public-v5';
+const cacheName = 'jdn-public-v6';
 const publicPaths = new Set([
-  '/', '/api/lessons', '/style.css', '/app.js', '/common.js', '/foundation.js', '/agenda.js',
+  '/', '/api/lessons', '/style.css', '/app.js', '/common.js', '/foundation.js', '/kana-data.js', '/agenda.js',
   '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',
   '/fuji-spring.webp', '/torii.webp', '/video.webp', '/kosakata.webp',
   '/tata-bahasa.webp', '/latihan.webp'

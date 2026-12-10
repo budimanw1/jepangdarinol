@@ -2,6 +2,9 @@ const examClock = document.querySelector('#exam-countdown');
 const examEvent = document.querySelector('#exam-event');
 const examRemaining = document.querySelector('#exam-remaining');
 const examDate = document.querySelector('#exam-date');
+const examDates = document.querySelector('#exam-dates');
+const examExpired = document.querySelector('#exam-expired');
+const examRows = Array.from(examDates.querySelectorAll('[data-exam-end]'));
 const dayMs = 24 * 60 * 60 * 1000;
 // Prometric lists a date for the closing day and an approximate time for the next opening.
 const closingDay = Date.parse('2027-01-12T00:00:00+07:00');
@@ -16,6 +19,9 @@ function calendarCountdown(now, day) {
 function refreshExamCountdown() {
   const now = Date.now();
   examClock.hidden = false;
+  for (const row of examRows) row.hidden = now >= Date.parse(row.dataset.examEnd);
+  examDates.hidden = examRows.every(row => row.hidden);
+  examExpired.hidden = !examDates.hidden;
 
   if (now < closingDay + dayMs) {
     examEvent.textContent = 'Batas reservasi JFT-Basic';
@@ -33,7 +39,7 @@ function refreshExamCountdown() {
     examDate.textContent = '5 Maret 2027 · Cek jam penutupan di Prometric.';
   } else {
     examClock.hidden = true;
-    return false;
+    return !examDates.hidden;
   }
   return true;
 }

@@ -34,7 +34,7 @@ PASSWORD_SLOTS = BoundedSemaphore(3)
 STATIC = {"/": "index.html", "/dashboard": "dashboard.html", "/akun": "dashboard.html", "/auth/login": "dashboard.html"}
 STATIC.update({
     "/" + file.name: file.name for file in PUBLIC.iterdir()
-    if file.is_file() and file.suffix in {".css", ".js", ".webmanifest", ".webp", ".png"}
+    if file.is_file() and file.suffix in {".css", ".js", ".webmanifest", ".webp", ".png", ".mp3"}
 })
 HEADERS = [
     ("Content-Security-Policy", "default-src 'self'; style-src 'self'; img-src 'self'; "
@@ -109,6 +109,10 @@ def initialize():
           expires INTEGER NOT NULL
         );
         CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+        CREATE TABLE IF NOT EXISTS recovery_codes (
+          user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE, digest TEXT NOT NULL,
+          PRIMARY KEY (user_id)
+        );
         CREATE TABLE IF NOT EXISTS progress (
           user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
           lesson_id TEXT NOT NULL, completed_at TEXT NOT NULL, PRIMARY KEY (user_id, lesson_id)
@@ -265,14 +269,46 @@ def authenticate(db, env, data, register):
         user_id = row["id"]
     token = secrets.token_urlsafe(32)
     with db:
+        if not register:
+            valid = db.execute("UPDATE users SET password=password WHERE id=? AND password=?",
+                               (user_id, hashed)).rowcount
+            if not valid:
+                raise RequestError(401, "Email atau kata sandi salah.")
         db.execute("DELETE FROM sessions WHERE expires<=? OR digest=?",
                    (int(time()), digest(cookie_token(env))))
-        if not register and not db.execute(
-            "SELECT 1 FROM users WHERE id=? AND password=?", (user_id, hashed)
-        ).fetchone():
-            raise RequestError(401, "Email atau kata sandi salah.")
         db.execute("INSERT INTO sessions VALUES (?,?,?)", (digest(token), user_id, int(time()) + SESSION_SECONDS))
     return {"ok": True}, [cookie(token, SESSION_SECONDS)]
+
+
+def recover_account(db, env, data):
+    email = input_text(data, "email", 3, 254).lower()
+    code = input_text(data, "code", 43, 43)
+    new = input_text(data, "new", 12, 128, strip=False)
+    rate_limit(db, "recovery-peer:" + env.get("REMOTE_ADDR", ""), 25, 900)
+    rate_limit(db, "recovery-email:" + email, 5, 900)
+    invalid = RequestError(400, "Email atau kode pemulihan tidak valid.")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{43}", code):
+        raise invalid
+    row = db.execute("""
+        SELECT users.id FROM users JOIN recovery_codes ON recovery_codes.user_id=users.id
+        WHERE users.email=? AND recovery_codes.digest=?
+    """, (email, digest(code))).fetchone()
+    if not row:
+        raise invalid
+    uid = row["id"]
+    salt = secrets.token_bytes(16)
+    hashed = password_hash(new, salt)
+    with db:
+        # Lock the account before consuming the code to coordinate with rotation and password change.
+        matched = db.execute("UPDATE users SET salt=?,password=? WHERE id=?", (salt, hashed, uid)).rowcount
+        consumed = db.execute("DELETE FROM recovery_codes WHERE user_id=? AND digest=?",
+                              (uid, digest(code))).rowcount
+        if not matched or not consumed:
+            raise invalid
+        db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+        add_mail(db, uid, "in", "Kata sandi dipulihkan",
+                 "Kode pemulihan telah digunakan. Semua sesi akun sebelumnya telah ditutup.")
+    return {"ok": True}, [cookie("", 0)]
 
 
 def public_lessons():
@@ -326,6 +362,8 @@ def api(path, method, env):
     with closing(connect()) as db:
         if method == "POST" and path in {"/api/register", "/api/login"}:
             return authenticate(db, env, data, path == "/api/register")
+        if method == "POST" and path == "/api/recovery/reset":
+            return recover_account(db, env, data)
         user = current_user(db, env)
         if path == "/api/session" and method == "GET":
             return {"user": dict(user) if user else None}, []
@@ -347,6 +385,22 @@ def api(path, method, env):
                 with db:
                     db.execute("DELETE FROM sessions WHERE digest=?", (digest(cookie_token(env)),))
                 return {"ok": True}, [cookie("", 0)]
+            if path == "/api/recovery/rotate":
+                password = input_text(data, "current", 1, 128, strip=False)
+                rate_limit(db, f"recovery-rotate:{uid}", 5, 900)
+                row = db.execute("SELECT salt,password FROM users WHERE id=?", (uid,)).fetchone()
+                if not compare_digest(password_hash(password, row["salt"]), row["password"]):
+                    raise RequestError(400, "Kata sandi saat ini salah.")
+                code = secrets.token_urlsafe(32)
+                with db:
+                    valid = db.execute("UPDATE users SET password=password WHERE id=? AND password=?",
+                                       (uid, row["password"])).rowcount
+                    if not valid:
+                        raise RequestError(409, "Kata sandi sudah berubah. Masuk kembali.")
+                    db.execute("""INSERT INTO recovery_codes VALUES (?,?)
+                                  ON CONFLICT(user_id) DO UPDATE SET digest=excluded.digest""",
+                               (uid, digest(code)))
+                return {"code": code}, []
             if path == "/api/password":
                 current = input_text(data, "current", 1, 128, strip=False)
                 new = input_text(data, "new", 12, 128, strip=False)
@@ -362,6 +416,7 @@ def api(path, method, env):
                     if not changed:
                         raise RequestError(409, "Kata sandi sudah berubah. Masuk kembali.")
                     db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+                    db.execute("DELETE FROM recovery_codes WHERE user_id=?", (uid,))
                     add_mail(db, uid, "in", "Kata sandi diperbarui",
                              "Kata sandi akunmu telah diganti. Semua sesi sebelumnya telah ditutup.")
                 return {"ok": True}, [cookie("", 0)]

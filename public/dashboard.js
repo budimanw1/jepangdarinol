@@ -12,6 +12,7 @@ function updateAuthForm() {
   document.querySelector('#auth-title').textContent = label;
   document.querySelector('#name-label').hidden = !register;
   document.querySelector('#password-hint').hidden = !register;
+  document.querySelector('#recovery-options').hidden = register;
   authForm.elements.name.required = register;
   authForm.elements.password.minLength = register ? 12 : 0;
   authForm.elements.password.autocomplete = register ? 'new-password' : 'current-password';
@@ -119,6 +120,18 @@ submitForm(document.querySelector('#password-form'), async data => {
   await request('/api/password', data);
   location.replace('/auth/login');
   return 'Kata sandi diperbarui. Silakan masuk kembali.';
+});
+const recoveryCodeForm = document.querySelector('#recovery-code-form');
+submitForm(recoveryCodeForm, async data => {
+  const { code } = await request('/api/recovery/rotate', data);
+  recoveryCodeForm.reset();
+  return 'Simpan kode ini: ' + code;
+});
+const recoveryForm = document.querySelector('#recovery-form');
+submitForm(recoveryForm, async data => {
+  await request('/api/recovery/reset', data);
+  recoveryForm.reset();
+  return 'Kata sandi diganti. Masuk dengan kata sandi baru dan buat kode pemulihan baru.';
 });
 logout.addEventListener('click', async () => {
   logout.disabled = true;

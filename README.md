@@ -63,7 +63,7 @@ Jalur akun, kuis dan progres, kotak masuk, minat paket, mode gelap, tampilan res
 
 ## Jalur N5 dan rekomendasi belajar
 
-Jalur terbagi dalam lima tahap: huruf dan bunyi, kosakata dan kanji, tata bahasa, membaca dan menyimak, serta simulasi mini. Kerjakan secara berurutan atau buka materi tertentu untuk mengulang. Rekomendasi memilih materi pertama yang belum selesai dan menyarankan pengulangan jika materi itu sudah pernah dikerjakan. Dasbor menampilkan keterampilan yang sudah dikerjakan dan nilai terbaik per materi. Materi berstatus selesai jika sedikitnya 70% jawaban benar. Progres tiga materi dari versi sebelumnya tetap berlaku. Audio menyimak menggunakan suara bahasa Jepang di perangkat. Simulasi mini menggunakan soal latihan buatan situs, dengan tujuan latihan yang berbeda dari penilaian resmi JLPT.
+Jalur terbagi dalam lima tahap: huruf dan bunyi, kosakata dan kanji, tata bahasa, membaca dan menyimak, serta simulasi mini. Kerjakan secara berurutan atau buka materi tertentu untuk mengulang. Rekomendasi memilih materi pertama yang belum selesai dan menyarankan pengulangan jika materi itu sudah pernah dikerjakan. Dasbor menampilkan keterampilan yang sudah dikerjakan dan nilai terbaik per materi. Materi berstatus selesai jika sedikitnya 70% jawaban benar. Progres tiga materi dari versi sebelumnya tetap berlaku. Audio menyimak menggunakan tiga klip MP3 bawaan hasil sintesis bahasa Jepang yang dilayani oleh backend tanpa API suara eksternal. Simulasi mini menggunakan soal latihan buatan situs, dengan tujuan latihan yang berbeda dari penilaian resmi JLPT.
 
 ## Prioritas menuju operasi enterprise
 
@@ -124,7 +124,7 @@ Panduan resmi: [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-
 
 ## Fondasi, rujukan resmi, dan sesi harian
 
-Latihan fondasi menampilkan sepuluh huruf vokal dengan nomor dan titik mulai goresan, romaji Hepburn, serta terjemahan kata contoh. Mulai dengan menyalin di kertas atau bidang latihan, lalu baca huruf tanpa melihat romaji. Kana lainnya diperkenalkan dalam materi berikutnya. Pengatur waktu di dasbor memberi pilihan 2 atau 3 sesi sehari, masing-masing 25 menit fokus + 5 menit istirahat. Target serta hitungan timer tersimpan di browser perangkat.
+Latihan fondasi menampilkan 46 hiragana dan 46 katakana dasar dengan nomor dan titik mulai goresan, romaji Hepburn, serta terjemahan kata contoh. Mulai dari sepuluh vokal sebelum membuka kelompok huruf dasar lainnya. Mulai dengan menyalin di kertas atau bidang latihan, lalu baca huruf tanpa melihat romaji. Kana lainnya diperkenalkan dalam materi berikutnya. Pengatur waktu di dasbor memberi pilihan 2 atau 3 sesi sehari, masing-masing 25 menit fokus + 5 menit istirahat. Target serta hitungan timer tersimpan di browser perangkat.
 
 Rujukan desain kurikulum:
 
@@ -139,3 +139,11 @@ Rujukan ini membantu merancang materi. Kajian oleh pengajar, uji keterbacaan unt
 ## Kunci cakupan
 
 [Master prompt dan kriteria penerimaan](docs/MASTER_PROMPT.md) menetapkan urutan Fondasi → N5, standar konten, latihan harian, biaya, dan syarat sebelum menambah tingkat atau fitur. Agen yang mengerjakan repositori mengikuti [AGENTS.md](AGENTS.md).
+
+
+## Pemulihan akun dan aset pembelajaran
+
+Di dasbor pilih **Keamanan → Buat kode pemulihan** dan konfirmasi kata sandi. Simpan kode satu kali pakai di pengelola kata sandi. Jika lupa kata sandi, buka **Lupa kata sandi?** di halaman masuk, isi alamat akun, kode yang sudah disimpan, dan kata sandi baru. Pemulihan mengakhiri sesi di semua perangkat. Buat kode baru setelah berhasil masuk. Fitur ini tidak mengirim email dan tidak memverifikasi kepemilikan alamat email.
+
+- Data goresan di `public/kana-data.js` diadaptasi dari [KanjiVG](https://kanjivg.tagaini.net/), © Ulrich Apel dan kontributor, lisensi [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Jalur SVG asal diubah menjadi data untuk bidang latihan.
+- Tiga klip menyimak dibuat dengan [Open JTalk](https://open-jtalk.sourceforge.net/) dan suara Nitech Japanese ATR503 M001 oleh Nagoya Institute of Technology serta Tokyo Institute of Technology, berlisensi [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Hasil sintesis dikonversi ke MP3.

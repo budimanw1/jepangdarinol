@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#df0e30">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">
-<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/foundation.js" defer></script><script src="/agenda.js" defer></script>
+<script src="/common.js" defer></script><script src="/app.js" defer></script><script src="/kana-data.js" defer></script><script src="/foundation.js" defer></script><script src="/agenda.js" defer></script>
 </head>
 <body id="beranda">
 <div class="masthead">
@@ -40,10 +40,11 @@
         <p id="exam-remaining" role="timer" aria-live="off"></p>
         <small id="exam-date"></small>
       </div>
-      <ul class="exam-dates">
-        <li>Gelombang Desember–Januari: ujian 1 Desember 2026–15 Januari 2027. Reservasi hingga 12 Januari 2027.</li>
-        <li>Gelombang berikutnya: reservasi mulai 26 Januari 2027 sekitar 08.00 WIB. Ujian 1 Februari–10 Maret 2027.</li>
+      <ul class="exam-dates" id="exam-dates">
+        <li data-exam-end="2027-01-16T00:00:00+07:00">Gelombang Desember–Januari: ujian 1 Desember 2026–15 Januari 2027. Reservasi hingga 12 Januari 2027.</li>
+        <li data-exam-end="2027-03-11T00:00:00+07:00">Gelombang Februari–Maret: reservasi mulai 26 Januari 2027 sekitar 08.00 WIB. Ujian 1 Februari–10 Maret 2027.</li>
       </ul>
+      <p id="exam-expired" hidden>Periode yang tercantum sudah selesai. Cek Prometric untuk jadwal terbaru.</p>
       <a class="button primary compact" href="https://www.prometric-jp.com/en/ssw/test_list/archives/1" target="_blank" rel="noopener noreferrer">Cek jadwal Prometric ↗</a>
     </article>
     <article class="exam-card">

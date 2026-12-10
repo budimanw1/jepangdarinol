@@ -916,7 +916,7 @@
     "icon": "聴",
     "title": "Menyimak percakapan singkat",
     "description": "Tangkap waktu, lokasi, dan pilihan dalam audio.",
-    "explanation": "Putar audio, lalu pilih jawaban dari informasi yang terdengar. Tersedia suara Jepang jika perangkat memiliki suara bahasa Jepang yang aktif.",
+    "explanation": "Putar audio, lalu pilih jawaban dari informasi yang terdengar. Kamu bisa memutar ulang klip sebelum menjawab.",
     "examples": [],
     "questions": [
       {
@@ -928,7 +928,7 @@
         ],
         "answer": "07.00",
         "explanation": "七時 adalah pukul tujuh.",
-        "audio": "毎朝、七時に起きます。"
+        "audio": "/n5-menyimak-1.mp3"
       },
       {
         "prompt": "Ke mana pembicara akan pergi besok?",
@@ -939,7 +939,7 @@
         ],
         "answer": "Taman",
         "explanation": "公園 berarti taman.",
-        "audio": "明日、公園に行きます。"
+        "audio": "/n5-menyimak-2.mp3"
       },
       {
         "prompt": "Apa yang diminta pembicara?",
@@ -950,7 +950,7 @@
         ],
         "answer": "Air",
         "explanation": "水 berarti air.",
-        "audio": "すみません。水をください。"
+        "audio": "/n5-menyimak-3.mp3"
       }
     ]
   },

@@ -205,3 +205,9 @@ button:disabled{opacity:.64;cursor:wait}
 .exam-checked{margin-top:8px}
 @media(max-width:830px){.exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-featured{grid-column:1/-1}}
 @media(max-width:550px){.exam-grid{grid-template-columns:1fr}}
+
+#recovery-code-form .feedback{overflow-wrap:anywhere;user-select:all}
+
+#quiz audio{display:block;width:min(100%,360px);margin-block:6px}
+
+#dialog-content small a{text-decoration:underline}
