@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrasi — Jepang Dari Nol</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css"><script src="/common.js" defer></script><script src="/admin.js" defer></script>
+</head>
+<body>
+<header class="site-header app-header"><div class="wrap nav"><a class="brand" href="/"><span class="logo" lang="ja">日</span>Jepang Dari Nol</a><div class="nav-actions"><button id="admin-reload" type="button" class="button secondary compact" hidden>Muat ulang</button><button id="admin-logout" type="button" class="button secondary compact" hidden>Keluar</button></div></div></header>
+<main class="app-main"><div class="wrap">
+<h1 class="page-title">Administrasi</h1><p id="admin-status" role="status" class="feedback">Memeriksa sesi admin…</p>
+<form id="admin-login" class="dashboard-section interest-form" hidden>
+<label>Kata sandi admin<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit" class="button primary compact">Masuk admin</button>
+</form>
+<div id="admin-panel" hidden>
+<section class="dashboard-section"><h2>Verifikasi pembayaran</h2><p class="sub">Periksa mutasi rekening QRIS dan cocokkan nomor pesanan, nominal, serta bukti sebelum mengaktifkan paket.</p><div id="admin-orders"></div></section>
+<section class="dashboard-section"><h2>Pesan dari pelajar</h2><div id="admin-messages"></div></section>
+<section class="dashboard-section"><h2>Minat paket yang tercatat</h2><div id="admin-interests"></div></section>
+</div></div></main>
+</body></html>

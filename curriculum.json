@@ -1046,5 +1046,58 @@
       }
     ],
     "passage": "明日、十時に駅の前で会いましょう。そのあと、いっしょに昼ごはんを食べましょう。"
+  },
+  {
+    "id": "bacaan-jadwal-plus",
+    "stage": "Materi Premium",
+    "skill": "Membaca",
+    "icon": "予",
+    "title": "Latihan premium: jadwal akhir pekan",
+    "description": "Temukan waktu, tujuan, dan kegiatan dari pengumuman singkat.",
+    "premium": true,
+    "explanation": "Tandai hari, waktu, tempat, dan kata kerja sebelum menjawab. Pola 〜から〜まで menunjukkan rentang waktu.",
+    "examples": [
+      [
+        "九時から十一時まで",
+        "dari pukul sembilan sampai sebelas"
+      ],
+      [
+        "土曜日",
+        "どようび · Sabtu"
+      ]
+    ],
+    "passage": "土曜日、九時から十一時まで、市の図書館で日本語の本を読みます。十一時半に駅の前で友だちに会います。日曜日は家で勉強します。",
+    "questions": [
+      {
+        "prompt": "Apa yang dilakukan di perpustakaan pada hari Sabtu?",
+        "options": [
+          "Membaca buku bahasa Jepang",
+          "Bertemu teman",
+          "Belajar di rumah"
+        ],
+        "answer": "Membaca buku bahasa Jepang",
+        "explanation": "図書館で日本語の本を読みます berarti membaca buku bahasa Jepang di perpustakaan."
+      },
+      {
+        "prompt": "Sampai pukul berapa kegiatan di perpustakaan?",
+        "options": [
+          "09.00",
+          "11.00",
+          "11.30"
+        ],
+        "answer": "11.00",
+        "explanation": "十一時まで berarti sampai pukul sebelas."
+      },
+      {
+        "prompt": "Di mana pembicara bertemu temannya?",
+        "options": [
+          "Di rumah",
+          "Di dalam perpustakaan",
+          "Di depan stasiun"
+        ],
+        "answer": "Di depan stasiun",
+        "explanation": "駅の前で menunjukkan tempat bertemu, di depan stasiun."
+      }
+    ]
   }
 ]

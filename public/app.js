@@ -18,6 +18,11 @@ async function setupLessons() {
       const dashboard = window.learningDashboard || await request('/api/dashboard');
       saved = dashboard.progress;
       best = dashboard.best || {};
+      if (dashboard.subscription) {
+        const premium = await request('/api/lessons/premium');
+        const unlocked = new Map(premium.lessons.map(lesson => [lesson.id, lesson]));
+        lessons = lessons.map(lesson => unlocked.get(lesson.id) || lesson);
+      }
     } else {
       saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
       best = JSON.parse(localStorage.getItem(scoreKey) ?? '{}') || {};
@@ -41,13 +46,15 @@ async function setupLessons() {
   }
 
   function renderProgress() {
-    progress.textContent = completed.size + ' dari ' + lessons.length + ' selesai';
+    const available = lessons.filter(lesson => Array.isArray(lesson.questions));
+    const count = available.filter(lesson => completed.has(lesson.id)).length;
+    progress.textContent = count + ' dari ' + available.length + ' selesai';
     for (const card of cards.querySelectorAll('[data-lesson]')) {
       const id = card.dataset.lesson;
       const score = Number.isFinite(best[id]) ? ' · Terbaik ' + best[id] + '%' : '';
-      card.querySelector('.card-action').textContent = (completed.has(id) ? '✓ Selesai' : 'Buka materi →') + score;
+      if (card.dataset.locked !== 'true') card.querySelector('.card-action').textContent = (completed.has(id) ? '✓ Selesai' : 'Buka materi →') + score;
     }
-    const next = lessons.find(lesson => !completed.has(lesson.id));
+    const next = available.find(lesson => !completed.has(lesson.id));
     recommendation.replaceChildren();
     const label = document.createElement('strong');
     label.textContent = next ? 'Rekomendasi berikutnya' : 'Jalur latihan selesai';
@@ -59,7 +66,7 @@ async function setupLessons() {
     button.type = 'button';
     button.className = 'button primary compact';
     button.textContent = next ? 'Buka rekomendasi →' : 'Ulangi simulasi →';
-    button.addEventListener('click', () => openLesson(next || lessons.at(-1)));
+    button.addEventListener('click', () => openLesson(next || available.at(-1)));
     recommendation.append(label, summary, button);
     if (skills) {
       skills.replaceChildren();
@@ -164,7 +171,13 @@ async function setupLessons() {
       card.className = 'card';
       card.dataset.lesson = lesson.id;
       card.innerHTML = `<span class="kana" lang="ja" aria-hidden="true">${lesson.icon}</span><span class="card-title">${lesson.title}</span><span class="card-description">${lesson.description}</span><span class="card-action"></span>`;
-      card.addEventListener('click', () => openLesson(lesson));
+      if (lesson.premium && !Array.isArray(lesson.questions)) {
+        card.dataset.locked = 'true';
+        card.querySelector('.card-action').textContent = 'Premium · Lihat paket →';
+        card.addEventListener('click', () => { location.href = '/bayar'; });
+      } else {
+        card.addEventListener('click', () => openLesson(lesson));
+      }
       grid.append(card);
     }
     block.append(title, grid);
@@ -208,8 +221,8 @@ for (const plan of planList ? plans : []) {
       <p class="eyebrow">PAKET BULANAN</p>
       <h2 id="dialog-title">${plan.name}</h2>
       <p class="price">${price} <small>/ bulan</small></p>
-      <p class="sub">Kamu bisa mencatat minat paket ini. Belum ada tagihan.</p>
-      <a class="button primary" href="/akun?paket=${plan.id}#paket">Catat minat →</a>`;
+      <p class="sub">Akses materi premium selama 30 hari setelah pembayaran diverifikasi. Nominal di halaman bayar mencakup kode unik.</p>
+      <a class="button primary" href="/bayar?paket=${plan.id}">Bayar lewat QRIS →</a>`;
     dialog.showModal();
   });
   planList.append(card);

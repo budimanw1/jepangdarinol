@@ -52,7 +52,10 @@
 <label>Pesan<textarea name="body" rows="4" required minlength="5" maxlength="2000"></textarea></label>
 <button type="submit" class="button primary compact">Kirim pesan</button><p class="feedback" role="status"></p>
 </form></details></section>
-<section id="paket" class="dashboard-section"><h2>Paket belajar</h2><p class="sub">Paket aktif <strong>Gratis</strong>. Catat minat untuk paket berbayar tanpa tagihan.</p><form id="interest-form" class="interest-form"><label>Pilihan paket<select name="plan" required><option value="">Pilih paket</option><option value="plus">Plus · Rp17.900/bulan</option><option value="pro">Pro · Rp27.900/bulan</option><option value="premium">Premium · Rp47.900/bulan</option><option value="intensif">Intensif · Rp199.000/bulan</option></select></label><button type="submit" class="button primary compact">Catat minat</button><p class="feedback" role="status"></p></form></section>
+<section id="paket" class="dashboard-section"><h2>Paket belajar</h2>
+<p class="sub" id="subscription-state">Paket aktif <strong>Gratis</strong>.</p>
+<a id="checkout-link" href="/bayar" class="button primary compact">Pilih paket atau cek pesanan →</a>
+</section>
 <section id="keamanan" class="dashboard-section"><h2>Keamanan akun</h2><p class="sub">Mengubah kata sandi akan mengeluarkan akun ini dari semua perangkat.</p><form id="password-form" class="interest-form"><label>Kata sandi saat ini<input name="current" type="password" required maxlength="128" autocomplete="current-password"></label><label>Kata sandi baru<input name="new" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button type="submit" class="button primary compact">Ubah kata sandi</button><p class="feedback" role="status"></p></form>
 <details class="compose"><summary>Buat kode pemulihan</summary>
 <form id="recovery-code-form">
@@ -63,6 +66,7 @@
 </section>
 </div></div>
 </main>
+<footer class="site-footer"><div class="wrap footer"><a href="/">Jepang Dari Nol</a><nav class="footer-links" aria-label="Informasi"><a href="/privasi">Kebijakan Privasi</a><a href="/syarat">Syarat Layanan</a><a href="/kontak">Kontak</a><a href="https://www.tiktok.com/@jepangdarinol" target="_blank" rel="noopener noreferrer">TikTok ↗</a></nav></div></footer>
 <dialog id="modal" aria-labelledby="dialog-title"><form method="dialog" class="close-form"><button class="close" aria-label="Tutup">×</button></form><div id="dialog-content"></div></dialog>
 </body>
 </html>

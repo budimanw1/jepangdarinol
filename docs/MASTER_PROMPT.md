@@ -27,6 +27,6 @@ Bangun Jepang Dari Nol untuk penutur bahasa Indonesia yang pertama kali belajar 
 ## Aturan produk dan biaya
 
 - Pertahankan landing page, dasbor, progres akun, PWA, tema terang/gelap, tampilan responsif, serta harga Gratis, Rp17.900, Rp27.900, Rp47.900, dan Rp199.000 per bulan kecuali pemilik meminta perubahan.
-- Jalankan lokal dengan SQLite tanpa biaya tambahan. Supabase dan Cloudflare bersifat opsional. Jangan beli domain, layanan, atau server tanpa persetujuan. Jaga kredensial dan data pengguna di luar Git dan cache publik.
+- Backend aktif adalah Cloudflare Workers dengan D1. Gunakan D1 lokal untuk pengembangan tanpa biaya tambahan. Jangan beli domain, layanan, atau server tanpa persetujuan. Jaga kredensial dan data pengguna di luar Git dan cache publik.
 - Hindari fitur di luar tujuan perubahan. Utamakan satu jalur pemula yang bisa diselesaikan. Implementasikan melalui alur pengguna yang sudah ada.
 - Periksa tampilan ponsel, akses papan ketik, persistensi progres, serta keamanan data. Dokumentasikan apa yang teruji, apa yang masih belum tersedia, dan batas hasil uji.

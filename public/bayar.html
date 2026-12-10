@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayar paket — Jepang Dari Nol</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css"><script src="/common.js" defer></script><script src="/commerce.js" defer></script>
+</head>
+<body>
+<header class="site-header app-header"><div class="wrap nav"><a class="brand" href="/"><span class="logo" lang="ja">日</span>Jepang Dari Nol</a><div class="nav-actions"><button class="button secondary compact theme-toggle" type="button" aria-label="Ganti tema">◐</button><a class="button secondary compact" href="/dashboard">Dasbor</a></div></div></header>
+<main class="app-main"><div class="wrap payment-layout">
+<section class="dashboard-section">
+<p class="eyebrow">Pembayaran manual</p><h1>Bayar paket</h1>
+<p class="sub">Semua paket berbayar membuka materi premium selama 30 hari setelah transaksi diverifikasi. Perpanjangan dilakukan dengan pesanan baru.</p>
+<p id="payment-status" class="feedback" role="status">Memuat pembayaran…</p>
+<div id="payment-login" class="actions" hidden><a id="pay-signin" class="button primary compact" href="/auth/login">Masuk</a><a id="pay-register" class="button secondary compact" href="/auth/login#daftar">Daftar gratis</a></div>
+<form id="payment-create" class="interest-form" hidden><label>Pilih paket<select name="plan" required>
+<option value="">Pilih paket</option><option value="plus">Plus · Rp17.900</option><option value="pro">Pro · Rp27.900</option><option value="premium">Premium · Rp47.900</option><option value="intensif">Intensif · Rp199.000</option>
+</select></label><button type="submit" class="button primary">Buat pesanan</button></form>
+<section id="payment-instructions" hidden>
+  <h2>Bayar lewat QRIS</h2><p id="order-id"></p><p id="order-amount" class="price"></p><p id="order-expiry" class="sub"></p>
+  <p>Periksa nama penerima dan masukkan nominal persis seperti yang tertera, termasuk kode unik. Jika pesanan sudah dibayar, jangan bayar lagi.</p>
+  <img class="qris-image" alt="Kode QRIS pembayaran Jepang Dari Nol" width="280" height="280">
+  <form id="payment-submit"><label>Nama pengirim<input name="sender" maxlength="120" autocomplete="name"></label>
+  <label>Bukti pembayaran, JPG atau PNG maksimal 512 KB<input name="proof" type="file" accept="image/jpeg,image/png"></label>
+  <p class="sub">Isi nama pengirim atau sertakan bukti. Tutupi data lain pada tangkapan layar.</p>
+  <button type="submit" class="button primary">Saya sudah bayar</button></form>
+</section>
+</section>
+<section class="dashboard-section"><h2>Pesanan saya</h2><p id="subscription-info" class="sub"></p><div id="payment-history"></div><p><a href="/kontak">Butuh bantuan?</a></p></section>
+</div></main>
+<footer class="site-footer"><nav class="wrap footer" aria-label="Informasi"><a href="/privasi">Kebijakan Privasi</a><a href="/syarat">Syarat Layanan</a><a href="/kontak">Kontak</a></nav></footer>
+</body></html>

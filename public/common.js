@@ -7,7 +7,7 @@ async function request(path, data) {
   } catch {
     throw new Error('Koneksi terputus. Coba lagi saat online.');
   }
-  const result = await response.json();
+  const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.error || 'Permintaan gagal.');
   return result;
 }

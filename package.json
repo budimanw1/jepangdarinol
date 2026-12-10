@@ -1,0 +1,7 @@
+{
+  "name": "jepangdarinol",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "check": "node --check worker/index.js && node --check worker/accounts.js && node --check worker/billing.js && node --check public/commerce.js", "db:local": "wrangler d1 migrations apply DB --local" },
+  "devDependencies": { "wrangler": "^4.59.0" }
+}

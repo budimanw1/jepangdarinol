@@ -4,7 +4,6 @@ const workspace = document.querySelector('#dashboard');
 const authForm = document.querySelector('#auth-form');
 const logout = document.querySelector('#logout');
 const mailList = document.querySelector('#mail-list');
-const interest = document.querySelector('#interest-form');
 
 function updateAuthForm() {
   const register = location.hash === '#daftar';
@@ -66,7 +65,12 @@ async function openWorkspace() {
     return;
   }
   window.learningDashboard = await request('/api/dashboard');
-  const { mail } = window.learningDashboard;
+  const { mail, subscription } = window.learningDashboard;
+  if (subscription) {
+    const expires = new Intl.DateTimeFormat('id-ID', {dateStyle:'long',timeZone:'Asia/Jakarta'})
+      .format(new Date(subscription.expires_at*1000));
+    document.querySelector('#subscription-state').textContent = 'Paket aktif ' + subscription.plan + ' hingga ' + expires + '.';
+  }
   document.querySelector('#greeting').textContent = 'Halo, ' + user.name + '!';
   auth.hidden = true;
   workspace.hidden = false;
@@ -75,10 +79,8 @@ async function openWorkspace() {
   renderMail(mail);
   setupLessons();
   const selection = new URLSearchParams(location.search).get('paket');
-  if (Array.from(interest.elements.plan.options).some(option => option.value === selection)) {
-    interest.elements.plan.value = selection;
-    document.querySelector('#paket').scrollIntoView();
-  }
+  if (selection) document.querySelector('#checkout-link').href = '/bayar?paket=' + encodeURIComponent(selection);
+  if (location.hash === '#surat') document.querySelector('#surat').scrollIntoView();
 }
 
 function submitForm(form, action) {
@@ -100,8 +102,15 @@ function submitForm(form, action) {
 
 submitForm(authForm, async data => {
   await request(location.hash === '#daftar' ? '/api/register' : '/api/login', data);
-  const selection = new URLSearchParams(location.search).get('paket');
-  location.replace(selection ? '/dashboard?paket=' + encodeURIComponent(selection) + '#paket' : '/dashboard');
+  const params = new URLSearchParams(location.search);
+  const selection = params.get('paket');
+  if (params.get('tujuan') === 'bayar') {
+    location.replace('/bayar' + (selection ? '?paket=' + encodeURIComponent(selection) : ''));
+  } else if (params.get('tujuan') === 'surat') {
+    location.replace('/dashboard#surat');
+  } else {
+    location.replace(selection ? '/dashboard?paket=' + encodeURIComponent(selection) + '#paket' : '/dashboard');
+  }
   return 'Akun siap.';
 });
 const compose = document.querySelector('#compose-form');
@@ -110,11 +119,6 @@ submitForm(compose, async data => {
   compose.reset();
   await refreshMail();
   return 'Pesan terkirim ke tim.';
-});
-submitForm(interest, async data => {
-  await request('/api/interest', data);
-  await refreshMail();
-  return 'Minat paket berhasil dicatat.';
 });
 submitForm(document.querySelector('#password-form'), async data => {
   await request('/api/password', data);

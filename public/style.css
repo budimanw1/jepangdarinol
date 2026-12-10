@@ -211,3 +211,14 @@ button:disabled{opacity:.64;cursor:wait}
 #quiz audio{display:block;width:min(100%,360px);margin-block:6px}
 
 #dialog-content small a{text-decoration:underline}
+
+.page-title,.payment-layout h1{font-size:clamp(32px,5vw,49px)}
+.payment-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start;max-width:1050px}
+#payment-instructions{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+.qris-image{display:block;max-width:100%;height:auto;object-fit:contain;padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.order-row{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.order-row p{margin:3px 0 8px}
+.app-main .order-row label{display:flex;align-items:center;margin-top:8px}
+.app-main .order-row input[type=checkbox]{width:auto}
+.legal{max-width:760px}.legal h2{font-size:24px;margin:19px 0 6px}.legal .actions{margin:12px 0}
+@media(max-width:680px){.payment-layout{grid-template-columns:1fr}}
